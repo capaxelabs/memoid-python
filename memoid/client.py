@@ -36,6 +36,12 @@ def _obj(data: Any) -> Dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
+def _found(data: Any, what: str) -> Dict[str, Any]:
+    if not isinstance(data, dict):
+        raise MemoidError(f"{what} not found", status_code=404)
+    return data
+
+
 def _items(data: Any, key: str = "results") -> List[Any]:
     if isinstance(data, dict):
         data = data.get(key)
@@ -157,7 +163,7 @@ class MemoryClient:
         return [AddResult.from_dict(r) for r in _items(data)]
 
     def get(self, memory_id: str) -> Memory:
-        return Memory.from_dict(_obj(self._request("GET", f"/v1/memories/{_seg(memory_id)}")))
+        return Memory.from_dict(_found(self._request("GET", f"/v1/memories/{_seg(memory_id)}"), "memory"))
 
     def get_all(
         self,
@@ -248,7 +254,7 @@ class MemoryClient:
             f"/v1/memories/{_seg(memory_id)}",
             json=_compact(text=memory, metadata=metadata),
         )
-        return Memory.from_dict(_obj(data))
+        return Memory.from_dict(_found(data, "memory"))
 
     def delete(self, memory_id: str) -> bool:
         self._request("DELETE", f"/v1/memories/{_seg(memory_id)}")
@@ -313,7 +319,7 @@ class MemoryClient:
         return [Project.from_dict(p) for p in _items(self._request("GET", "/v1/projects"))]
 
     def get_project(self, project_id: str) -> Project:
-        return Project.from_dict(_obj(self._request("GET", f"/v1/projects/{_seg(project_id)}")))
+        return Project.from_dict(_found(self._request("GET", f"/v1/projects/{_seg(project_id)}"), "project"))
 
     def create_project(
         self,
@@ -343,7 +349,7 @@ class MemoryClient:
             f"/v1/projects/{_seg(project_id)}",
             json=_project_body(name, custom_instructions, custom_categories),
         )
-        return Project.from_dict(_obj(data))
+        return Project.from_dict(_found(data, "project"))
 
     def delete_project(self, project_id: str) -> bool:
         self._request("DELETE", f"/v1/projects/{_seg(project_id)}")
@@ -501,7 +507,7 @@ class AsyncMemoryClient:
         return [AddResult.from_dict(r) for r in _items(data)]
 
     async def get(self, memory_id: str) -> Memory:
-        return Memory.from_dict(_obj(await self._request("GET", f"/v1/memories/{_seg(memory_id)}")))
+        return Memory.from_dict(_found(await self._request("GET", f"/v1/memories/{_seg(memory_id)}"), "memory"))
 
     async def get_all(
         self,
@@ -592,7 +598,7 @@ class AsyncMemoryClient:
             f"/v1/memories/{_seg(memory_id)}",
             json=_compact(text=memory, metadata=metadata),
         )
-        return Memory.from_dict(_obj(data))
+        return Memory.from_dict(_found(data, "memory"))
 
     async def delete(self, memory_id: str) -> bool:
         await self._request("DELETE", f"/v1/memories/{_seg(memory_id)}")
@@ -657,7 +663,7 @@ class AsyncMemoryClient:
         return [Project.from_dict(p) for p in _items(await self._request("GET", "/v1/projects"))]
 
     async def get_project(self, project_id: str) -> Project:
-        return Project.from_dict(_obj(await self._request("GET", f"/v1/projects/{_seg(project_id)}")))
+        return Project.from_dict(_found(await self._request("GET", f"/v1/projects/{_seg(project_id)}"), "project"))
 
     async def create_project(
         self,
@@ -689,7 +695,7 @@ class AsyncMemoryClient:
             f"/v1/projects/{_seg(project_id)}",
             json=_project_body(name, custom_instructions, custom_categories),
         )
-        return Project.from_dict(_obj(data))
+        return Project.from_dict(_found(data, "project"))
 
     async def delete_project(self, project_id: str) -> bool:
         await self._request("DELETE", f"/v1/projects/{_seg(project_id)}")

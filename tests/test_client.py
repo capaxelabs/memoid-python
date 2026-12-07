@@ -174,6 +174,23 @@ async def test_null_lists_become_empty(make):
     assert await call("get_users") == []
 
 
+async def test_null_single_objects_raise_not_found(make):
+    _, call = make({
+        ("GET", "/v1/memories/m1"): (200, None),
+        ("PUT", "/v1/memories/m1"): (200, None),
+        ("GET", "/v1/projects/p1"): (200, None),
+        ("PATCH", "/v1/projects/p1"): (200, None),
+    })
+
+    for args in (("get", "m1"), ("update", "m1", "new text"), ("get_project", "p1")):
+        with pytest.raises(MemoidError) as err:
+            await call(*args)
+        assert err.value.status_code == 404
+    with pytest.raises(MemoidError) as err:
+        await call("update_project", "p1", name="x")
+    assert err.value.status_code == 404
+
+
 async def test_get(make):
     api, call = make({("GET", "/v1/memories/m1"): (200, MEMORY_ITEM)})
 
@@ -639,4 +656,4 @@ def test_removed_methods_are_gone():
 def test_version():
     import memoid
 
-    assert memoid.__version__ == "0.3.0"
+    assert memoid.__version__ == "0.3.1"
