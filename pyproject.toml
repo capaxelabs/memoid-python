@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "memoid"
-version = "0.2.0"
+version = "0.3.0"
 description = "Python SDK for Memoid - AI Memory Layer"
 readme = "README.md"
 license = "MIT"
@@ -33,7 +33,6 @@ dependencies = [
 dev = [
     "pytest>=7.0",
     "pytest-asyncio>=0.21",
-    "pytest-httpx>=0.21",
     "ruff>=0.1",
     "mypy>=1.0",
 ]
@@ -45,6 +44,14 @@ Repository = "https://github.com/capaxelabs/memoid-python"
 
 [tool.hatch.build.targets.wheel]
 packages = ["memoid"]
+
+[tool.hatch.build.targets.sdist]
+include = ["memoid", "tests", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 100

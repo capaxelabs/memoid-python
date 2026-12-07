@@ -1,25 +1,47 @@
-from .client import MemoryClient, AsyncMemoryClient
+from .client import AsyncMemoryClient, MemoryClient
+from .errors import MemoidError
 from .types import (
-    Memory,
-    SearchResult,
+    AddResult,
+    ContextStats,
+    DailyUsage,
+    EndpointUsage,
+    EntityContext,
+    ExtractResult,
     GraphEntity,
     GraphRelation,
+    GraphRelationship,
+    Memory,
     MemoryHistory,
     Project,
+    RecallResult,
+    SearchResult,
+    UsageLimits,
+    UsagePeriod,
     UsageStats,
-    DailyUsage,
+    UserContext,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = [
     "MemoryClient",
     "AsyncMemoryClient",
-    "Memory",
-    "SearchResult",
+    "MemoidError",
+    "AddResult",
+    "ContextStats",
+    "DailyUsage",
+    "EndpointUsage",
+    "EntityContext",
+    "ExtractResult",
     "GraphEntity",
     "GraphRelation",
+    "GraphRelationship",
+    "Memory",
     "MemoryHistory",
     "Project",
+    "RecallResult",
+    "SearchResult",
+    "UsageLimits",
+    "UsagePeriod",
     "UsageStats",
-    "DailyUsage",
+    "UserContext",
 ]
